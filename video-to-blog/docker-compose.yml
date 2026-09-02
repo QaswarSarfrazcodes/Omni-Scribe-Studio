@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  omniscribe-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: omniscribe_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_BACKEND_TYPE=gemini
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - SUPABASE_URL=${SUPABASE_URL:-}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY:-}
+    volumes:
+      - .:/app
+    restart: unless-stopped
