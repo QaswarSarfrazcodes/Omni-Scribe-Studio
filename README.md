@@ -1,17 +1,30 @@
-# omni_studio
+# OmniScribe Studio
 
-A new Flutter project.
+A Flutter app that turns a short video into written content: a blog post, a LinkedIn post, a thread of short posts and timestamped chapter notes, using Google Gemini multimodal models on a Python backend.
 
-## Getting Started
+**Status:** in development.
 
-This project is a starting point for a Flutter application.
+## What's in this repository
 
-A few resources to get you started if this is your first Flutter project:
+| Folder | What it is |
+| --- | --- |
+| `lib/` | Flutter app (feature-first structure: onboarding, auth, generation, player, refiner chat, history, settings) |
+| `video-to-blog/` | Python/Flask backend with a multi-agent blog refiner, adapted from Google's sample (see Credits) |
+| `gemini-multimodal/` | Reference notebooks on multimodal prompting with Gemini (see Credits) |
+| `docs/planning/` | Product, requirements, design and planning notes |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Run the app
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
+
+Backend setup and API keys are described in `docs/planning/ai_and_backend_setup.md`.
+
+## Credits
+
+- `video-to-blog/` is based on the **Video to Blog Post Generator** sample from [GoogleCloudPlatform/devrel-demos](https://github.com/GoogleCloudPlatform/devrel-demos), Copyright 2025 Google LLC, licensed under the Apache License 2.0. The original licence headers are kept in each file.
+- The notebooks in `gemini-multimodal/` are Google Cloud sample notebooks by Eric Dong ([@gericdong](https://github.com/gericdong)), included for reference under their original licence.
+
+My own work in this repository is the Flutter app in `lib/` and the changes made to integrate the backend with it.
